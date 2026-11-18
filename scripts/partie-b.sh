@@ -56,6 +56,15 @@ set_faults() { # set_faults 1|0 : active ou coupe l'injection de pannes de proce
   local vars='Variables={}'; [ "$1" = 1 ] && vars='Variables={FAULT_INJECTION=1}'
   $AWS lambda update-function-configuration --function-name process-order --environment "$vars" >/dev/null
   $AWS lambda wait function-updated --function-name process-order
+  # Le changement de configuration recrée le conteneur : on l'appelle à vide pour vérifier qu'il démarre.
+  local i
+  for i in 1 2 3; do
+    $AWS lambda invoke --function-name process-order --payload '{"Records":[]}' --cli-binary-format raw-in-base64-out \
+      /dev/null >/dev/null 2>&1 && return 0
+    echo "  (process-order ne démarre pas, essai $i : nouvelle tentative)"
+    $AWS lambda update-function-configuration --function-name process-order --environment "$vars" >/dev/null
+    $AWS lambda wait function-updated --function-name process-order; sleep 5
+  done
 }
 
 partiel() {
