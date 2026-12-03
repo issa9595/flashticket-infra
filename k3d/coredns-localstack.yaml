@@ -1,0 +1,14 @@
+# Les Function URLs de LocalStack sont routées par nom d'hôte (<id>.lambda-url.<région>.localhost.localstack.cloud).
+# Ce nom résout en 127.0.0.1, donc vers le pod lui-même. Cette réécriture le fait pointer vers l'hôte Docker
+# (host.k3d.internal), où LocalStack écoute sur 4566 : TARGET_URL = sortie Terraform create_order_url, telle quelle.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: coredns-custom
+  namespace: kube-system
+data:
+  localstack.override: |
+    rewrite stop {
+      name regex (.*)\.localhost\.localstack\.cloud\.$ host.k3d.internal.
+      answer auto
+    }

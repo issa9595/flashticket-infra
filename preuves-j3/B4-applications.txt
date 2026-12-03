@@ -1,0 +1,7 @@
+NAME                    SYNC STATUS   HEALTH STATUS
+kube-prometheus-stack   Synced        Healthy
+loki                    Synced        Healthy
+observability           Synced        Healthy
+orders-probe            Synced        Healthy
+otel-collector          Synced        Healthy
+root                    Synced        Healthy

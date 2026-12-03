@@ -1,0 +1,20 @@
+== 1. Commit d'une étiquette d'image inexistante (orders-probe:td3-inexistante)
+  commit c2c316a
+  t=  0s  sync=Synced  health=Healthy  pods: Running(1/1) 
+  t= 10s  sync=Synced  health=Progressing  pods: Running(1/1) ErrImagePull(0/1) 
+  t= 21s  sync=Synced  health=Progressing  pods: Running(1/1) ImagePullBackOff(0/1) 
+  t= 31s  sync=Synced  health=Progressing  pods: Running(1/1) ErrImagePull(0/1) 
+  t= 41s  sync=Synced  health=Progressing  pods: Running(1/1) ImagePullBackOff(0/1) 
+  t= 51s  sync=Synced  health=Progressing  pods: Running(1/1) ErrImagePull(0/1) 
+  t= 61s  sync=Synced  health=Progressing  pods: Running(1/1) ImagePullBackOff(0/1) 
+  t= 72s  sync=Synced  health=Progressing  pods: Running(1/1) ImagePullBackOff(0/1) 
+  t= 82s  sync=Synced  health=Progressing  pods: Running(1/1) ImagePullBackOff(0/1) 
+  t= 92s  sync=Synced  health=Degraded  pods: Running(1/1) ImagePullBackOff(0/1) 
+  Message Argo CD : Deployment "orders-probe" exceeded its progress deadline
+
+== 2. Retour arrière : git revert c2c316a
+  e6a5e86 Revert "Sonde : passage à l'image orders-probe:td3-inexistante"
+  c2c316a Sonde : passage à l'image orders-probe:td3-inexistante
+  t=  0s  sync=Synced  health=Degraded  pods: Running(1/1) ImagePullBackOff(0/1) 
+  t=  5s  sync=Synced  health=Healthy  pods: Running(1/1) 
+  Image en service : orders-probe:td3

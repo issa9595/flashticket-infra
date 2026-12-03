@@ -1,0 +1,44 @@
+== 1. Avec selfHeal : kubectl scale deployment orders-probe --replicas=3
+deployment.apps/orders-probe scaled
+  t=  0s  spec.replicas=3  sync=OutOfSync
+  t=  3s  spec.replicas=1  sync=Synced
+  t=  6s  spec.replicas=1  sync=Synced
+  t=  9s  spec.replicas=1  sync=Synced
+  t= 12s  spec.replicas=1  sync=Synced
+
+== 2. Sans selfHeal : commit qui passe selfHeal à false dans bootstrap/orders-probe.yaml
+  Application orders-probe : selfHeal=false
+deployment.apps/orders-probe scaled
+  t=  0s  spec.replicas=3  sync=OutOfSync
+  t=  3s  spec.replicas=3  sync=OutOfSync
+  t=  6s  spec.replicas=3  sync=OutOfSync
+  t= 10s  spec.replicas=3  sync=OutOfSync
+  t= 13s  spec.replicas=3  sync=OutOfSync
+  t= 16s  spec.replicas=3  sync=OutOfSync
+  t= 19s  spec.replicas=3  sync=OutOfSync
+  t= 22s  spec.replicas=3  sync=OutOfSync
+  t= 25s  spec.replicas=3  sync=OutOfSync
+  t= 28s  spec.replicas=3  sync=OutOfSync
+  t= 31s  spec.replicas=3  sync=OutOfSync
+  t= 34s  spec.replicas=3  sync=OutOfSync
+  t= 37s  spec.replicas=3  sync=OutOfSync
+  t= 40s  spec.replicas=3  sync=OutOfSync
+  t= 44s  spec.replicas=3  sync=OutOfSync
+  t= 47s  spec.replicas=3  sync=OutOfSync
+  t= 50s  spec.replicas=3  sync=OutOfSync
+  t= 53s  spec.replicas=3  sync=OutOfSync
+  t= 56s  spec.replicas=3  sync=OutOfSync
+  t= 59s  spec.replicas=3  sync=OutOfSync
+
+== 3. Retour à selfHeal: true par Git (git revert du commit précédent)
+  1c84ba5 Revert "Test de dérive : selfHeal désactivé pour orders-probe"
+  b2649cb Test de dérive : selfHeal désactivé pour orders-probe
+  e1751e6 Plateforme d'observabilité, sonde orders-probe, règle SLO, tableau RED et runbook
+  t=  0s  spec.replicas=3  sync=OutOfSync
+  t=  3s  spec.replicas=1  sync=Synced
+  t=  6s  spec.replicas=1  sync=Synced
+  t=  9s  spec.replicas=1  sync=Synced
+  t= 12s  spec.replicas=1  sync=Synced
+  t= 15s  spec.replicas=1  sync=Synced
+  t= 18s  spec.replicas=1  sync=Synced
+  t= 21s  spec.replicas=1  sync=Synced

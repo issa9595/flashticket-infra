@@ -1,0 +1,372 @@
+$ aws sqs delete-queue --queue-url $(aws sqs get-queue-url --queue-name flashticket-orders --query QueueUrl --output text)
+(file supprimée à la main)
+
+$ terraform plan
+
+Note: Objects have changed outside of Terraform
+
+Terraform detected the following changes made outside of Terraform since the
+last "terraform apply" which may have affected this plan:
+
+  # module.messaging.aws_sqs_queue.orders has been deleted
+  - resource "aws_sqs_queue" "orders" {
+      - arn                               = "arn:aws:sqs:eu-west-3:000000000000:flashticket-orders" -> null
+        id                                = "http://sqs.eu-west-3.localhost.localstack.cloud:4566/000000000000/flashticket-orders"
+        name                              = "flashticket-orders"
+        tags                              = {}
+      - url                               = "http://sqs.eu-west-3.localhost.localstack.cloud:4566/000000000000/flashticket-orders" -> null
+        # (17 unchanged attributes hidden)
+    }
+
+
+Unless you have made equivalent changes to your configuration, or ignored the
+relevant attributes using ignore_changes, the following plan may include
+actions to undo or respond to these changes.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+-/+ destroy and then create replacement
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # module.functions.data.aws_iam_policy_document.create_order will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "create_order" {
+      + id                      = (known after apply)
+      + json                    = (known after apply)
+      + minified_json           = (known after apply)
+      + source_policy_documents = [
+          + jsonencode(
+                {
+                  + Statement = [
+                      + {
+                          + Action   = [
+                              + "logs:PutLogEvents",
+                              + "logs:CreateLogStream",
+                              + "logs:CreateLogGroup",
+                            ]
+                          + Effect   = "Allow"
+                          + Resource = "arn:aws:logs:*:*:log-group:/aws/lambda/*"
+                          + Sid      = "WriteOwnLogs"
+                        },
+                    ]
+                  + Version   = "2012-10-17"
+                }
+            ),
+        ]
+
+      + statement {
+          + actions   = [
+              + "sqs:SendMessage",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "PublishOrderToQueue"
+        }
+    }
+
+  # module.functions.data.aws_iam_policy_document.process_order will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "process_order" {
+      + id                      = (known after apply)
+      + json                    = (known after apply)
+      + minified_json           = (known after apply)
+      + source_policy_documents = [
+          + jsonencode(
+                {
+                  + Statement = [
+                      + {
+                          + Action   = [
+                              + "logs:PutLogEvents",
+                              + "logs:CreateLogStream",
+                              + "logs:CreateLogGroup",
+                            ]
+                          + Effect   = "Allow"
+                          + Resource = "arn:aws:logs:*:*:log-group:/aws/lambda/*"
+                          + Sid      = "WriteOwnLogs"
+                        },
+                    ]
+                  + Version   = "2012-10-17"
+                }
+            ),
+        ]
+
+      + statement {
+          + actions   = [
+              + "sqs:ChangeMessageVisibility",
+              + "sqs:DeleteMessage",
+              + "sqs:GetQueueAttributes",
+              + "sqs:ReceiveMessage",
+            ]
+          + resources = [
+              + (known after apply),
+            ]
+          + sid       = "ConsumeOrderQueue"
+        }
+      + statement {
+          + actions   = [
+              + "dynamodb:PutItem",
+            ]
+          + resources = [
+              + "arn:aws:dynamodb:eu-west-3:000000000000:table/orders",
+            ]
+          + sid       = "WriteOrderTable"
+        }
+      + statement {
+          + actions   = [
+              + "dynamodb:GetItem",
+              + "dynamodb:PutItem",
+              + "dynamodb:UpdateItem",
+            ]
+          + resources = [
+              + "arn:aws:dynamodb:eu-west-3:000000000000:table/idempotency",
+            ]
+          + sid       = "IdempotencyKeys"
+        }
+      + statement {
+          + actions   = [
+              + "kinesis:PutRecord",
+            ]
+          + resources = [
+              + "arn:aws:kinesis:eu-west-3:000000000000:stream/flashticket-sales",
+            ]
+          + sid       = "PublishSale"
+        }
+    }
+
+  # module.functions.aws_iam_role_policy.create_order will be updated in-place
+  ~ resource "aws_iam_role_policy" "create_order" {
+        id          = "create-order:create-order"
+        name        = "create-order"
+      ~ policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "logs:PutLogEvents",
+                          - "logs:CreateLogStream",
+                          - "logs:CreateLogGroup",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:logs:*:*:log-group:/aws/lambda/*"
+                      - Sid      = "WriteOwnLogs"
+                    },
+                  - {
+                      - Action   = "sqs:SendMessage"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:sqs:eu-west-3:000000000000:flashticket-orders"
+                      - Sid      = "PublishOrderToQueue"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> (known after apply)
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.functions.aws_iam_role_policy.process_order will be updated in-place
+  ~ resource "aws_iam_role_policy" "process_order" {
+        id          = "process-order:process-order"
+        name        = "process-order"
+      ~ policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "logs:PutLogEvents",
+                          - "logs:CreateLogStream",
+                          - "logs:CreateLogGroup",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:logs:*:*:log-group:/aws/lambda/*"
+                      - Sid      = "WriteOwnLogs"
+                    },
+                  - {
+                      - Action   = [
+                          - "sqs:ReceiveMessage",
+                          - "sqs:GetQueueAttributes",
+                          - "sqs:DeleteMessage",
+                          - "sqs:ChangeMessageVisibility",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:sqs:eu-west-3:000000000000:flashticket-orders"
+                      - Sid      = "ConsumeOrderQueue"
+                    },
+                  - {
+                      - Action   = "dynamodb:PutItem"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:dynamodb:eu-west-3:000000000000:table/orders"
+                      - Sid      = "WriteOrderTable"
+                    },
+                  - {
+                      - Action   = [
+                          - "dynamodb:UpdateItem",
+                          - "dynamodb:PutItem",
+                          - "dynamodb:GetItem",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:dynamodb:eu-west-3:000000000000:table/idempotency"
+                      - Sid      = "IdempotencyKeys"
+                    },
+                  - {
+                      - Action   = "kinesis:PutRecord"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:kinesis:eu-west-3:000000000000:stream/flashticket-sales"
+                      - Sid      = "PublishSale"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> (known after apply)
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.functions.aws_lambda_event_source_mapping.orders must be replaced
+-/+ resource "aws_lambda_event_source_mapping" "orders" {
+      + arn                                = (known after apply)
+      - bisect_batch_on_function_error     = false -> null
+      ~ event_source_arn                   = "arn:aws:sqs:eu-west-3:000000000000:flashticket-orders" -> (known after apply) # forces replacement
+      ~ function_arn                       = "arn:aws:lambda:eu-west-3:000000000000:function:process-order" -> (known after apply)
+      ~ id                                 = "509c6843-0410-43b2-9c2a-ac1d68e4a2db" -> (known after apply)
+      ~ last_modified                      = "2026-12-03T09:44:01Z" -> (known after apply)
+      + last_processing_result             = (known after apply)
+      - maximum_batching_window_in_seconds = 0 -> null
+      ~ maximum_record_age_in_seconds      = 0 -> (known after apply)
+      ~ maximum_retry_attempts             = 0 -> (known after apply)
+      ~ parallelization_factor             = 0 -> (known after apply)
+      - queues                             = [] -> null
+      ~ state                              = "Enabled" -> (known after apply)
+      ~ state_transition_reason            = "USER_INITIATED" -> (known after apply)
+      - tags                               = {} -> null
+      ~ tags_all                           = {} -> (known after apply)
+      - topics                             = [] -> null
+      - tumbling_window_in_seconds         = 0 -> null
+      ~ uuid                               = "509c6843-0410-43b2-9c2a-ac1d68e4a2db" -> (known after apply)
+        # (7 unchanged attributes hidden)
+
+      ~ amazon_managed_kafka_event_source_config (known after apply)
+
+      ~ self_managed_kafka_event_source_config (known after apply)
+    }
+
+  # module.functions.aws_lambda_function.create_order will be updated in-place
+  ~ resource "aws_lambda_function" "create_order" {
+        id                             = "create-order"
+        tags                           = {
+            "_custom_id_" = "flashticket-create-order"
+        }
+        # (29 unchanged attributes hidden)
+
+      ~ environment {
+          ~ variables = {
+              - "QUEUE_URL" = "http://sqs.eu-west-3.localhost.localstack.cloud:4566/000000000000/flashticket-orders"
+            } -> (known after apply)
+        }
+
+        # (3 unchanged blocks hidden)
+    }
+
+  # module.messaging.aws_sqs_queue.orders will be created
+  + resource "aws_sqs_queue" "orders" {
+      + arn                               = (known after apply)
+      + content_based_deduplication       = false
+      + deduplication_scope               = (known after apply)
+      + delay_seconds                     = 0
+      + fifo_queue                        = false
+      + fifo_throughput_limit             = (known after apply)
+      + id                                = (known after apply)
+      + kms_data_key_reuse_period_seconds = (known after apply)
+      + max_message_size                  = 262144
+      + message_retention_seconds         = 345600
+      + name                              = "flashticket-orders"
+      + name_prefix                       = (known after apply)
+      + policy                            = (known after apply)
+      + receive_wait_time_seconds         = 0
+      + redrive_allow_policy              = (known after apply)
+      + redrive_policy                    = jsonencode(
+            {
+              + deadLetterTargetArn = "arn:aws:sqs:eu-west-3:000000000000:flashticket-orders-dlq"
+              + maxReceiveCount     = 3
+            }
+        )
+      + sqs_managed_sse_enabled           = (known after apply)
+      + tags_all                          = (known after apply)
+      + url                               = (known after apply)
+      + visibility_timeout_seconds        = 60
+    }
+
+Plan: 2 to add, 3 to change, 1 to destroy.
+
+Changes to Outputs:
+  ~ orders_queue_url   = "http://sqs.eu-west-3.localhost.localstack.cloud:4566/000000000000/flashticket-orders" -> (known after apply)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
+
+$ terraform apply -auto-approve
+module.functions.data.archive_file.process_order: Reading...
+module.functions.data.archive_file.create_order: Reading...
+module.functions.data.archive_file.process_order: Read complete after 0s [id=6dd010ff27354b10935a466bf761aa61204ba84e]
+module.functions.data.archive_file.create_order: Read complete after 0s [id=08f8f2580d43a5fa89013c52c5c0d73bba1ca3a3]
+module.functions.data.aws_iam_policy_document.logs: Reading...
+module.functions.data.aws_iam_policy_document.assume_lambda: Reading...
+module.messaging.aws_kinesis_stream.sales: Refreshing state... [id=arn:aws:kinesis:eu-west-3:000000000000:stream/flashticket-sales]
+module.messaging.aws_sqs_queue.dlq: Refreshing state... [id=http://sqs.eu-west-3.localhost.localstack.cloud:4566/000000000000/flashticket-orders-dlq]
+module.network.aws_vpc.main: Refreshing state... [id=vpc-f8113ee1]
+module.functions.data.aws_iam_policy_document.assume_lambda: Read complete after 0s [id=2690255455]
+module.functions.data.aws_iam_policy_document.logs: Read complete after 0s [id=3582209839]
+module.messaging.aws_dynamodb_table.orders: Refreshing state... [id=orders]
+module.messaging.aws_dynamodb_table.idempotency: Refreshing state... [id=idempotency]
+module.functions.aws_iam_role.process_order: Refreshing state... [id=process-order]
+module.functions.aws_iam_role.create_order: Refreshing state... [id=create-order]
+module.messaging.aws_sqs_queue.orders: Refreshing state... [id=http://sqs.eu-west-3.localhost.localstack.cloud:4566/000000000000/flashticket-orders]
+module.network.aws_internet_gateway.main: Refreshing state... [id=igw-11998787]
+module.network.aws_subnet.this["app-1"]: Refreshing state... [id=subnet-1018a78a]
+module.network.aws_subnet.this["data-0"]: Refreshing state... [id=subnet-f2592a78]
+module.network.aws_security_group.data: Refreshing state... [id=sg-c193e7c390e8f62e1]
+module.network.aws_subnet.this["app-0"]: Refreshing state... [id=subnet-b69cb371]
+module.network.aws_subnet.this["public-0"]: Refreshing state... [id=subnet-df37563d]
+module.network.aws_subnet.this["data-1"]: Refreshing state... [id=subnet-8af20289]
+module.network.aws_subnet.this["public-1"]: Refreshing state... [id=subnet-3cee624a]
+module.network.aws_security_group.app: Refreshing state... [id=sg-4c7bde2b7ab8b5b95]
+module.network.aws_security_group.public: Refreshing state... [id=sg-53b9a3860fcc82a1d]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-1e2af2e2]
+module.functions.aws_lambda_function.process_order: Refreshing state... [id=process-order]
+module.network.aws_vpc_security_group_egress_rule.app_to_data: Refreshing state... [id=sgr-1e15074c7cec0980a]
+module.network.aws_vpc_security_group_egress_rule.app_https_aws_api: Refreshing state... [id=sgr-4fdc7de5534d28c8e]
+module.network.aws_vpc_security_group_ingress_rule.data_from_app: Refreshing state... [id=sgr-f7797ba283ebfb5d4]
+module.network.aws_route_table_association.public["public-0"]: Refreshing state... [id=rtbassoc-fb8da32d]
+module.network.aws_route_table_association.public["public-1"]: Refreshing state... [id=rtbassoc-2155863c]
+module.network.aws_vpc_security_group_egress_rule.public_to_app: Refreshing state... [id=sgr-139730861546cb64f]
+module.network.aws_vpc_security_group_ingress_rule.public_https: Refreshing state... [id=sgr-bd88208e349e43a01]
+module.network.aws_vpc_security_group_ingress_rule.app_from_public["22"]: Refreshing state... [id=sgr-3400d687e4864909a]
+module.network.aws_vpc_security_group_ingress_rule.app_from_public["8443"]: Refreshing state... [id=sgr-d490d4173fc3f528c]
+module.functions.aws_iam_role_policy.create_order: Refreshing state... [id=create-order:create-order]
+module.functions.aws_iam_role_policy.process_order: Refreshing state... [id=process-order:process-order]
+module.functions.aws_lambda_event_source_mapping.orders: Refreshing state... [id=509c6843-0410-43b2-9c2a-ac1d68e4a2db]
+module.functions.aws_lambda_function.create_order: Refreshing state... [id=create-order]
+module.functions.aws_lambda_function_url.create_order: Refreshing state... [id=create-order]
+module.functions.aws_lambda_event_source_mapping.orders: Destroying... [id=509c6843-0410-43b2-9c2a-ac1d68e4a2db]
+module.functions.aws_lambda_event_source_mapping.orders: Destruction complete after 0s
+module.messaging.aws_sqs_queue.orders: Creating...
+module.messaging.aws_sqs_queue.orders: Still creating... [00m10s elapsed]
+module.messaging.aws_sqs_queue.orders: Still creating... [00m20s elapsed]
+module.messaging.aws_sqs_queue.orders: Creation complete after 25s [id=http://sqs.eu-west-3.localhost.localstack.cloud:4566/000000000000/flashticket-orders]
+module.functions.data.aws_iam_policy_document.create_order: Reading...
+module.functions.data.aws_iam_policy_document.process_order: Reading...
+module.functions.data.aws_iam_policy_document.process_order: Read complete after 0s [id=1360594150]
+module.functions.data.aws_iam_policy_document.create_order: Read complete after 0s [id=872592960]
+module.functions.aws_lambda_event_source_mapping.orders: Creating...
+module.functions.aws_lambda_event_source_mapping.orders: Creation complete after 0s [id=ed0bb8e3-15fa-45d0-8e9e-760f7fb8e51a]
+Apply complete! Resources: 2 added, 0 changed, 1 destroyed.
+
+$ terraform plan -detailed-exitcode
+code de sortie : 0 (0 = l'infrastructure correspond au code)

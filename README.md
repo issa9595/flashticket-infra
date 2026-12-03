@@ -1,11 +1,12 @@
 # FlashTicket : projet fil rouge
 
-Branche `td2` : le TD1 (base sécurisée) et le TD2 (prise de commande asynchrone) dans le même dépôt.
+Branche `td3` : le TD1 (base sécurisée), le TD2 (prise de commande asynchrone) et le TD3 (IaC, GitOps, SLO) dans le même dépôt.
 
 | Jour | Sujet | Fichiers | Rapport |
 |---|---|---|---|
 | 1 | La base sécurisée | `vm/`, `network/`, `iam/`, `bin/`, `src/`, `scripts/verify-td1.sh` | `REPORT-j1.md` |
 | 2 | La prise de commande asynchrone | `functions/`, `loadtest/`, `scripts/bootstrap.sh`, `scripts/deploy.sh`, `scripts/smoke.sh`, `scripts/partie-b.sh`, `scripts/partie-c.sh`, `Makefile`, `docker-compose.yml` | `REPORT-j2.md` |
+| 3 | Reproductible, déployé par Git, mesuré | `infra/` (Terraform), `orders-probe/`, `k3d/`, `argocd/`, `scripts/rebuild.sh`, `scripts/panne.sh`, `preuves-j3/` ; dépôt GitOps séparé : `../flashticket-gitops` | `REPORT-j3.md` |
 
 ## flashticket-infra : dépôt de départ du TD1
 
