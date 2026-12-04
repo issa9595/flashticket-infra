@@ -1,0 +1,10 @@
+== Restauration : 6890 commandes dans la sauvegarde, 7314 dans orders
+  [OK] toutes les commandes de la sauvegarde sont présentes
+== API
+  [OK] requête valide : 202
+  [OK] sans Idempotency-Key : 400
+== Idempotence (5 envois, 1 commande)
+  [OK] une seule commande pour 5 envois
+
+Tout est vert.
+2026-12-04T11:19:27Z verify : VERT

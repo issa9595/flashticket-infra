@@ -1,0 +1,7 @@
+2026-12-04T11:16:53Z [+0 s] début ; sauvegarde utilisée : orders-20261204T111244Z.json.gz (6890 commandes)
+Plan: 1 to add, 1 to change, 0 to destroy.
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+2026-12-04T11:17:07Z [+14 s] table orders recréée par Terraform
+2026-12-04T11:18:02Z [+69 s] sauvegarde rechargée (276 lots de 25)
+2026-12-04T11:18:03Z [+70 s] redrive DLQ -> flashticket-orders : 2 messages
+2026-12-04T11:18:03Z [+70 s] restauration terminée, à vérifier : dr/verify.sh dr/backups/orders-20261204T111244Z.json.gz

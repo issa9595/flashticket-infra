@@ -1,0 +1,744 @@
+2026-12-04T11:12:08Z début charge k6 (http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/)
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: loadtest/k6.js
+        output: -
+
+     scenarios: (100.00%) 2 scenarios, 90 max VUs, 3m30s max duration (incl. graceful stop):
+              * warmup: Up to 20.00 iterations/s for 30s over 1 stages (maxVUs: 10-30, gracefulStop: 30s)
+              * orders: 20.00 iterations/s for 2m30s (maxVUs: 20-60, startTime: 30s, gracefulStop: 30s)
+
+
+warmup   [   3% ] 00/10 VUs  01.0s/30s  01.69 iters/s
+orders • [   0% ] waiting    29.0s     
+
+warmup   [   7% ] 00/10 VUs  02.0s/30s  02.33 iters/s
+orders • [   0% ] waiting    28.0s     
+
+warmup   [  10% ] 00/10 VUs  03.0s/30s  02.82 iters/s
+orders • [   0% ] waiting    27.0s     
+
+warmup   [  13% ] 01/10 VUs  04.0s/30s  03.61 iters/s
+orders • [   0% ] waiting    26.0s     
+
+warmup   [  17% ] 00/10 VUs  05.0s/30s  04.10 iters/s
+orders • [   0% ] waiting    25.0s     
+
+warmup   [  20% ] 00/10 VUs  06.0s/30s  04.81 iters/s
+orders • [   0% ] waiting    24.0s     
+
+warmup   [  23% ] 00/10 VUs  07.0s/30s  05.43 iters/s
+orders • [   0% ] waiting    23.0s     
+
+warmup   [  27% ] 00/10 VUs  08.0s/30s  06.09 iters/s
+orders • [   0% ] waiting    22.0s     
+
+warmup   [  30% ] 00/10 VUs  09.0s/30s  06.69 iters/s
+orders • [   0% ] waiting    21.0s     
+
+warmup   [  33% ] 00/10 VUs  10.0s/30s  07.32 iters/s
+orders • [   0% ] waiting    20.0s     
+
+warmup   [  37% ] 00/10 VUs  11.0s/30s  07.98 iters/s
+orders • [   0% ] waiting    19.0s     
+
+warmup   [  40% ] 00/10 VUs  12.0s/30s  08.59 iters/s
+orders • [   0% ] waiting    18.0s     
+
+warmup   [  43% ] 00/10 VUs  13.0s/30s  09.23 iters/s
+orders • [   0% ] waiting    17.0s     
+
+warmup   [  47% ] 01/10 VUs  14.0s/30s  09.89 iters/s
+orders • [   0% ] waiting    16.0s     
+
+warmup   [  50% ] 00/10 VUs  15.0s/30s  10.52 iters/s
+orders • [   0% ] waiting    15.0s     
+
+warmup   [  53% ] 01/10 VUs  16.0s/30s  11.16 iters/s
+orders • [   0% ] waiting    14.0s     
+
+warmup   [  57% ] 00/10 VUs  17.0s/30s  11.77 iters/s
+orders • [   0% ] waiting    13.0s     
+
+warmup   [  60% ] 00/10 VUs  18.0s/30s  12.39 iters/s
+orders • [   0% ] waiting    12.0s     
+
+warmup   [  63% ] 00/10 VUs  19.0s/30s  13.04 iters/s
+orders • [   0% ] waiting    11.0s     
+
+warmup   [  67% ] 00/10 VUs  20.0s/30s  13.66 iters/s
+orders • [   0% ] waiting    10.0s     
+
+warmup   [  70% ] 00/10 VUs  21.0s/30s  14.29 iters/s
+orders • [   0% ] waiting    09.0s     
+
+warmup   [  73% ] 01/10 VUs  22.0s/30s  14.94 iters/s
+orders • [   0% ] waiting    08.0s     
+
+warmup   [  77% ] 00/10 VUs  23.0s/30s  15.57 iters/s
+orders • [   0% ] waiting    07.0s     
+
+warmup   [  80% ] 02/10 VUs  24.0s/30s  16.20 iters/s
+orders • [   0% ] waiting    06.0s     
+
+warmup   [  83% ] 00/10 VUs  25.0s/30s  16.82 iters/s
+orders • [   0% ] waiting    05.0s     
+
+warmup   [  87% ] 00/10 VUs  26.0s/30s  17.45 iters/s
+orders • [   0% ] waiting    04.0s     
+
+warmup   [  90% ] 00/10 VUs  27.0s/30s  18.09 iters/s
+orders • [   0% ] waiting    03.0s     
+
+warmup   [  93% ] 00/10 VUs  28.0s/30s  18.74 iters/s
+orders • [   0% ] waiting    02.0s     
+
+warmup   [  97% ] 00/10 VUs  29.0s/30s  19.37 iters/s
+orders • [   0% ] waiting    01.0s     
+
+warmup   [ 100% ] 00/10 VUs  30.0s/30s  19.98 iters/s
+orders • [   0% ] waiting    00.0s     
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [   1% ] 00/20 VUs  0m01.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [   1% ] 00/20 VUs  0m02.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [   2% ] 00/20 VUs  0m03.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [   3% ] 01/20 VUs  0m04.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [   3% ] 00/20 VUs  0m05.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [   4% ] 00/20 VUs  0m06.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [   5% ] 06/20 VUs  0m07.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [   5% ] 08/20 VUs  0m08.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [   6% ] 14/20 VUs  0m09.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [   7% ] 21/22 VUs  0m10.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [   7% ] 27/27 VUs  0m11.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [   8% ] 33/35 VUs  0m12.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [   9% ] 42/42 VUs  0m13.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [   9% ] 52/52 VUs  0m14.0s/2m30s  20.00 iters/s
+time="2026-12-04T12:12:53+01:00" level=warning msg="Insufficient VUs, reached 60 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=orders
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  10% ] 60/60 VUs  0m15.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  11% ] 60/60 VUs  0m16.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  11% ] 60/60 VUs  0m17.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  12% ] 60/60 VUs  0m18.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  13% ] 60/60 VUs  0m19.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  13% ] 60/60 VUs  0m20.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  14% ] 60/60 VUs  0m21.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  15% ] 60/60 VUs  0m22.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  15% ] 60/60 VUs  0m23.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  16% ] 60/60 VUs  0m24.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  17% ] 60/60 VUs  0m25.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  17% ] 60/60 VUs  0m26.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  18% ] 60/60 VUs  0m27.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  19% ] 60/60 VUs  0m28.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  19% ] 60/60 VUs  0m29.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  20% ] 60/60 VUs  0m30.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  21% ] 60/60 VUs  0m31.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  21% ] 60/60 VUs  0m32.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  22% ] 59/60 VUs  0m33.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  23% ] 60/60 VUs  0m34.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  23% ] 60/60 VUs  0m35.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  24% ] 60/60 VUs  0m36.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  25% ] 60/60 VUs  0m37.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  25% ] 60/60 VUs  0m38.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  26% ] 60/60 VUs  0m39.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  27% ] 60/60 VUs  0m40.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  27% ] 60/60 VUs  0m41.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  28% ] 60/60 VUs  0m42.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  29% ] 60/60 VUs  0m43.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  29% ] 60/60 VUs  0m44.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  30% ] 60/60 VUs  0m45.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  31% ] 60/60 VUs  0m46.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  31% ] 60/60 VUs  0m47.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  32% ] 59/60 VUs  0m48.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  33% ] 60/60 VUs  0m49.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  33% ] 60/60 VUs  0m50.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  34% ] 60/60 VUs  0m51.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  35% ] 60/60 VUs  0m52.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  35% ] 60/60 VUs  0m53.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  36% ] 60/60 VUs  0m54.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  37% ] 60/60 VUs  0m55.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  37% ] 60/60 VUs  0m56.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  38% ] 60/60 VUs  0m57.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  39% ] 60/60 VUs  0m58.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  39% ] 60/60 VUs  0m59.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  40% ] 60/60 VUs  1m00.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  41% ] 60/60 VUs  1m01.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  41% ] 60/60 VUs  1m02.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  42% ] 60/60 VUs  1m03.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  43% ] 60/60 VUs  1m04.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  43% ] 60/60 VUs  1m05.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  44% ] 60/60 VUs  1m06.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  45% ] 60/60 VUs  1m07.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  45% ] 60/60 VUs  1m08.0s/2m30s  20.00 iters/s
+time="2026-12-04T12:13:46+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:47+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  46% ] 60/60 VUs  1m09.0s/2m30s  20.00 iters/s
+time="2026-12-04T12:13:47+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:48+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:48+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:48+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:48+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:48+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  47% ] 60/60 VUs  1m10.0s/2m30s  20.00 iters/s
+time="2026-12-04T12:13:48+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:48+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:49+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:49+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:49+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:49+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:49+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  47% ] 59/60 VUs  1m11.0s/2m30s  20.00 iters/s
+time="2026-12-04T12:13:49+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:50+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:50+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:50+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:50+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:50+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  48% ] 60/60 VUs  1m12.0s/2m30s  20.00 iters/s
+time="2026-12-04T12:13:50+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:50+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:51+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:51+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:51+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:51+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:51+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:51+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:51+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  49% ] 59/60 VUs  1m13.0s/2m30s  20.00 iters/s
+time="2026-12-04T12:13:51+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:51+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:51+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:52+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:52+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:52+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:52+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:52+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  49% ] 59/60 VUs  1m14.0s/2m30s  20.00 iters/s
+time="2026-12-04T12:13:52+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:52+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:52+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:53+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:53+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:53+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:53+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:53+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  50% ] 60/60 VUs  1m15.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  51% ] 60/60 VUs  1m16.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  51% ] 60/60 VUs  1m17.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  52% ] 60/60 VUs  1m18.0s/2m30s  20.00 iters/s
+time="2026-12-04T12:13:57+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:13:57+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  53% ] 59/60 VUs  1m19.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  53% ] 60/60 VUs  1m20.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  54% ] 60/60 VUs  1m21.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  55% ] 60/60 VUs  1m22.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  55% ] 60/60 VUs  1m23.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  56% ] 60/60 VUs  1m24.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  57% ] 60/60 VUs  1m25.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  57% ] 60/60 VUs  1m26.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  58% ] 60/60 VUs  1m27.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  59% ] 60/60 VUs  1m28.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  59% ] 60/60 VUs  1m29.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  60% ] 60/60 VUs  1m30.0s/2m30s  20.00 iters/s
+time="2026-12-04T12:14:08+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  61% ] 60/60 VUs  1m31.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  61% ] 60/60 VUs  1m32.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  62% ] 60/60 VUs  1m33.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  63% ] 60/60 VUs  1m34.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  63% ] 60/60 VUs  1m35.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  64% ] 60/60 VUs  1m36.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  65% ] 60/60 VUs  1m37.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  65% ] 60/60 VUs  1m38.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  66% ] 60/60 VUs  1m39.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  67% ] 60/60 VUs  1m40.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  67% ] 60/60 VUs  1m41.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  68% ] 60/60 VUs  1m42.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  69% ] 60/60 VUs  1m43.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  69% ] 60/60 VUs  1m44.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  70% ] 60/60 VUs  1m45.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  71% ] 60/60 VUs  1m46.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  71% ] 60/60 VUs  1m47.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  72% ] 60/60 VUs  1m48.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  73% ] 60/60 VUs  1m49.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  73% ] 60/60 VUs  1m50.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  74% ] 60/60 VUs  1m51.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  75% ] 60/60 VUs  1m52.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  75% ] 60/60 VUs  1m53.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  76% ] 60/60 VUs  1m54.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  77% ] 60/60 VUs  1m55.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  77% ] 60/60 VUs  1m56.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  78% ] 60/60 VUs  1m57.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  79% ] 60/60 VUs  1m58.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  79% ] 60/60 VUs  1m59.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  80% ] 60/60 VUs  2m00.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  81% ] 60/60 VUs  2m01.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  81% ] 60/60 VUs  2m02.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  82% ] 60/60 VUs  2m03.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  83% ] 60/60 VUs  2m04.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  83% ] 60/60 VUs  2m05.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  84% ] 60/60 VUs  2m06.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  85% ] 60/60 VUs  2m07.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  85% ] 60/60 VUs  2m08.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  86% ] 60/60 VUs  2m09.0s/2m30s  20.00 iters/s
+time="2026-12-04T12:14:48+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  87% ] 60/60 VUs  2m10.0s/2m30s  20.00 iters/s
+time="2026-12-04T12:14:49+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:49+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:49+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  87% ] 60/60 VUs  2m11.0s/2m30s  20.00 iters/s
+time="2026-12-04T12:14:49+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:49+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:50+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:50+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:50+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:50+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:50+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  88% ] 60/60 VUs  2m12.0s/2m30s  20.00 iters/s
+time="2026-12-04T12:14:50+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:50+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:51+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:51+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:51+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:51+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:51+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:51+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  89% ] 60/60 VUs  2m13.0s/2m30s  20.00 iters/s
+time="2026-12-04T12:14:51+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:51+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:51+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:52+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:52+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:52+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:52+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:52+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  89% ] 60/60 VUs  2m14.0s/2m30s  20.00 iters/s
+time="2026-12-04T12:14:52+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:52+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:52+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:53+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:53+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:53+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:53+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:53+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:14:53+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  90% ] 60/60 VUs  2m15.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  91% ] 60/60 VUs  2m16.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  91% ] 60/60 VUs  2m17.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  92% ] 60/60 VUs  2m18.0s/2m30s  20.00 iters/s
+time="2026-12-04T12:14:57+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  93% ] 60/60 VUs  2m19.0s/2m30s  20.00 iters/s
+time="2026-12-04T12:14:57+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  93% ] 60/60 VUs  2m20.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  94% ] 60/60 VUs  2m21.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  95% ] 60/60 VUs  2m22.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  95% ] 60/60 VUs  2m23.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  96% ] 60/60 VUs  2m24.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  97% ] 60/60 VUs  2m25.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  97% ] 60/60 VUs  2m26.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  98% ] 59/60 VUs  2m27.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  99% ] 60/60 VUs  2m28.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [  99% ] 60/60 VUs  2m29.0s/2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s            19.98 iters/s
+orders   [ 100% ] 60/60 VUs  2m30.0s/2m30s  20.00 iters/s
+time="2026-12-04T12:15:09+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+time="2026-12-04T12:15:15+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+time="2026-12-04T12:15:18+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:15:18+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+time="2026-12-04T12:15:18+01:00" level=warning msg="Request Failed" error="Post \"http://flashticket-create-order.lambda-url.eu-west-3.localhost.localstack.cloud:4566/\": request timeout"
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ↓ [ 100% ] 60/60 VUs  2m30s  20.00 iters/s
+
+warmup ✓ [ 100% ] 00/10 VUs  30s    19.98 iters/s
+orders ✓ [ 100% ] 33/60 VUs  2m30s  20.00 iters/s
+time="2026-12-04T12:15:39+01:00" level=error msg="thresholds on metrics 'http_req_duration{scenario:orders}, http_req_failed{scenario:orders}' have been crossed"

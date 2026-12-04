@@ -1,0 +1,5 @@
+2026-12-04T11:16:44Z OPÉRATEUR : alerte reçue, incident déclaré
+2026-12-04T11:16:45Z OPÉRATEUR : sauvegardes gelées (dr/backup.sh arrêté)
+2026-12-04T11:16:52Z OPÉRATEUR : diagnostic : ResourceNotFoundException) when calling the DescribeTable operation: Cannot do operations on a non-existent table
+2026-12-04T11:19:02Z OPÉRATEUR : verify terminé
+2026-12-04T11:19:27Z OPÉRATEUR : verify relancé après correction de smoke.sh

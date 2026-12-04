@@ -1,0 +1,71 @@
+== Restauration : 6890 commandes dans la sauvegarde, 7057 dans orders
+  [OK] toutes les commandes de la sauvegarde sont présentes
+== API
+  [OK] requête valide : 202
+  [OK] sans Idempotency-Key : 400
+== Idempotence (5 envois, 1 commande)
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 0
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 1
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 1
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 1
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 1
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 1
+0: integer expression expected
+/Users/madayev/Dev/infrastructure/flashticket-infra/scripts/smoke.sh: line 31: [: 1
+0: integer expression expected
+  [KO] 1
+0 commandes pour 5 envois (1 attendue)
+
+Des tests ont échoué.
+2026-12-04T11:19:02Z verify : ROUGE

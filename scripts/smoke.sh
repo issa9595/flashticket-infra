@@ -17,7 +17,7 @@ post() { # post <clé|-> -> code HTTP
 }
 count_orders() { $AWS dynamodb scan --table-name orders --select COUNT \
   --filter-expression 'idempotencyKey = :k' --expression-attribute-values "{\":k\":{\"S\":\"$1\"}}" \
-  --query Count --output text; }
+  --query Count --output text | tr -s '\t' '\n' | awk '{s += $1} END {print s + 0}'; }  # scan paginé (> 1 Mo) : un Count par page
 
 [ -n "$FUNCTION_URL" ] && [ "$FUNCTION_URL" != "None" ] || { echo "URL de create-order introuvable (FUNCTION_URL)."; exit 2; }
 echo "== API"

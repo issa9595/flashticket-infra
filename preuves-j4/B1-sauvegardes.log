@@ -1,0 +1,4 @@
+2026-12-04T11:10:42Z sauvegarde orders-20261204T111041Z.json.gz : 6618 commandes, 1 s
+2026-12-04T11:11:44Z sauvegarde orders-20261204T111142Z.json.gz : 6640 commandes, 2 s
+2026-12-04T11:12:46Z sauvegarde orders-20261204T111244Z.json.gz : 6890 commandes, 2 s
+2026-12-04T11:15:21Z ÉCHEC sauvegarde : aws: [ERROR]: An error occurred (ResourceNotFoundException) when calling the Scan operation: Cannot do operations on a non-existent table
