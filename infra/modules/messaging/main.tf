@@ -37,6 +37,11 @@ variable "stream_shards" {
   type = number
 }
 
+variable "sales_stream_enabled" {
+  type        = bool
+  description = "Levier coût (jour 4) : le shard Kinesis, facturé à l'heure, n'existe que pendant la fenêtre de vente"
+}
+
 resource "aws_sqs_queue" "dlq" {
   name = "${var.prefix}-orders-dlq"
 }
@@ -81,6 +86,7 @@ resource "aws_dynamodb_table" "idempotency" {
 }
 
 resource "aws_kinesis_stream" "sales" {
+  count       = var.sales_stream_enabled ? 1 : 0
   name        = "${var.prefix}-sales"
   shard_count = var.stream_shards
 }
@@ -113,10 +119,16 @@ output "idempotency_table_arn" {
   value = aws_dynamodb_table.idempotency.arn
 }
 
+moved {
+  from = aws_kinesis_stream.sales
+  to   = aws_kinesis_stream.sales[0]
+}
+
+# null hors fenêtre de vente : process-order ne publie pas
 output "stream_name" {
-  value = aws_kinesis_stream.sales.name
+  value = one(aws_kinesis_stream.sales[*].name)
 }
 
 output "stream_arn" {
-  value = aws_kinesis_stream.sales.arn
+  value = one(aws_kinesis_stream.sales[*].arn)
 }

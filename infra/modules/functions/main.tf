@@ -65,11 +65,27 @@ variable "idempotency_table_arn" {
 }
 
 variable "stream_name" {
-  type = string
+  type        = string
+  default     = null
+  description = "null hors fenêtre de vente : pas de STREAM_NAME, pas de droit kinesis:PutRecord"
 }
 
 variable "stream_arn" {
-  type = string
+  type    = string
+  default = null
+}
+
+variable "log_retention_days" {
+  type        = number
+  description = "Levier coût (jour 4) : rétention des journaux des fonctions (sans groupe déclaré, elle est illimitée)"
+}
+
+# --- Journaux : groupes créés AVANT les fonctions (depends_on), sinon Lambda les crée sans rétention
+
+resource "aws_cloudwatch_log_group" "fn" {
+  for_each          = toset(["create-order", "process-order"])
+  name              = "/aws/lambda/${each.key}"
+  retention_in_days = var.log_retention_days
 }
 
 # --- Rôles : une identité par fonction, chacune limitée à ce qu'elle fait vraiment
@@ -119,10 +135,13 @@ data "aws_iam_policy_document" "process_order" {
     actions   = ["dynamodb:PutItem", "dynamodb:GetItem", "dynamodb:UpdateItem"]
     resources = [var.idempotency_table_arn]
   }
-  statement {
-    sid       = "PublishSale"
-    actions   = ["kinesis:PutRecord"]
-    resources = [var.stream_arn]
+  dynamic "statement" {
+    for_each = var.stream_arn == null ? [] : [var.stream_arn]
+    content {
+      sid       = "PublishSale"
+      actions   = ["kinesis:PutRecord"]
+      resources = [statement.value]
+    }
   }
 }
 
@@ -164,6 +183,7 @@ resource "aws_lambda_function" "create_order" {
   filename         = data.archive_file.create_order.output_path
   source_code_hash = data.archive_file.create_order.output_base64sha256
   timeout          = var.timeout
+  depends_on       = [aws_cloudwatch_log_group.fn]
   environment {
     variables = { QUEUE_URL = var.queue_url }
   }
@@ -193,12 +213,12 @@ resource "aws_lambda_function" "process_order" {
   filename         = data.archive_file.process_order.output_path
   source_code_hash = data.archive_file.process_order.output_base64sha256
   timeout          = var.timeout
+  depends_on       = [aws_cloudwatch_log_group.fn]
   environment {
-    variables = {
-      TABLE_ORDERS      = var.orders_table_name
-      TABLE_IDEMPOTENCY = var.idempotency_table_name
-      STREAM_NAME       = var.stream_name
-    }
+    variables = merge(
+      { TABLE_ORDERS = var.orders_table_name, TABLE_IDEMPOTENCY = var.idempotency_table_name },
+      var.stream_name == null ? {} : { STREAM_NAME = var.stream_name },
+    )
   }
 }
 

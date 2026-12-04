@@ -1,0 +1,7 @@
+module.functions.aws_cloudwatch_log_group.fn["process-order"]: Modifications complete after 2s [id=/aws/lambda/process-order]
+module.functions.aws_cloudwatch_log_group.fn["create-order"]: Modifications complete after 2s [id=/aws/lambda/create-order]
+module.messaging.aws_kinesis_stream.sales[0]: Destruction complete after 10s
+module.functions.aws_iam_role_policy.process_order: Modifications complete after 0s [id=process-order:process-order]
+module.functions.aws_lambda_function.process_order: Modifications complete after 10s [id=process-order]
+Apply complete! Resources: 0 added, 4 changed, 1 destroyed.
+plan suivant : exit 0 (0 = aucun écart)

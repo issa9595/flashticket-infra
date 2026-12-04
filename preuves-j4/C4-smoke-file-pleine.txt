@@ -1,0 +1,12 @@
+bash scripts/smoke.sh
+== API
+  [OK] requête valide : 202
+  [OK] sans Idempotency-Key : 400
+== Idempotence (5 envois, 1 commande)
+  [KO] 0 commandes pour 5 envois (1 attendue)
+== Message empoisonné (jusqu'à 4 min : 3 tentatives x 60 s de visibilité)
+  [KO] aucun message en DLQ après 270 s
+
+Des tests ont échoué.
+make: *** [smoke] Error 1
+process-order, échecs sur 20 min (dont le message empoisonné du smoke) : 73

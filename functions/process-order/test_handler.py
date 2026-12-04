@@ -9,6 +9,7 @@ from unittest import mock
 
 os.environ.setdefault("AWS_DEFAULT_REGION", "eu-west-3")
 os.environ["FAULT_INJECTION"] = "1"
+os.environ["STREAM_NAME"] = "flashticket-sales"
 from botocore.exceptions import ClientError  # noqa: E402
 
 import handler  # noqa: E402
@@ -114,6 +115,13 @@ class ProcessOrderTest(unittest.TestCase):
         self.assertEqual(list(self.ddb.tables["orders"]), ["o-1"])
         self.assertEqual(self.ddb.tables["idempotency"]["achat-42"]["status"]["S"], "DONE")
         self.assertEqual(len(self.kin.records), 1)
+
+    def test_sans_stream_hors_vente_la_commande_est_traitee_sans_publication(self):
+        with mock.patch.object(handler, "STREAM_NAME", ""):
+            self.assertEqual(self.run_batch(msg(1)), [])
+        self.assertIn("o-1", self.ddb.tables["orders"])
+        self.assertEqual(self.ddb.tables["idempotency"]["k-1"]["status"]["S"], "DONE")
+        self.assertEqual(self.kin.records, [])
 
     def test_champs_manquants(self):
         self.assertEqual(self.run_batch({"messageId": "m-y", "body": json.dumps({"orderId": "o"})}), [{"itemIdentifier": "m-y"}])

@@ -1,0 +1,153 @@
+module.functions.data.archive_file.create_order: Reading...
+module.functions.data.archive_file.process_order: Reading...
+module.functions.data.archive_file.process_order: Read complete after 0s [id=1640090ef6c9c7ec84c852594e30655362cff398]
+module.functions.data.archive_file.create_order: Read complete after 0s [id=08f8f2580d43a5fa89013c52c5c0d73bba1ca3a3]
+module.functions.data.aws_iam_policy_document.logs: Reading...
+module.functions.data.aws_iam_policy_document.assume_lambda: Reading...
+module.messaging.aws_kinesis_stream.sales[0]: Refreshing state... [id=arn:aws:kinesis:eu-west-3:000000000000:stream/flashticket-sales]
+module.functions.aws_cloudwatch_log_group.fn["create-order"]: Refreshing state... [id=/aws/lambda/create-order]
+module.functions.aws_cloudwatch_log_group.fn["process-order"]: Refreshing state... [id=/aws/lambda/process-order]
+module.messaging.aws_sqs_queue.dlq: Refreshing state... [id=http://sqs.eu-west-3.localhost.localstack.cloud:4566/000000000000/flashticket-orders-dlq]
+module.network.aws_vpc.main: Refreshing state... [id=vpc-f8113ee1]
+module.messaging.aws_dynamodb_table.orders: Refreshing state... [id=orders]
+module.messaging.aws_dynamodb_table.idempotency: Refreshing state... [id=idempotency]
+module.functions.data.aws_iam_policy_document.logs: Read complete after 0s [id=3582209839]
+module.functions.data.aws_iam_policy_document.assume_lambda: Read complete after 0s [id=2690255455]
+module.functions.aws_iam_role.create_order: Refreshing state... [id=create-order]
+module.functions.aws_iam_role.process_order: Refreshing state... [id=process-order]
+module.messaging.aws_sqs_queue.orders: Refreshing state... [id=http://sqs.eu-west-3.localhost.localstack.cloud:4566/000000000000/flashticket-orders]
+module.functions.data.aws_iam_policy_document.create_order: Reading...
+module.functions.data.aws_iam_policy_document.create_order: Read complete after 0s [id=872592960]
+module.functions.aws_iam_role_policy.create_order: Refreshing state... [id=create-order:create-order]
+module.network.aws_internet_gateway.main: Refreshing state... [id=igw-11998787]
+module.network.aws_security_group.data: Refreshing state... [id=sg-c193e7c390e8f62e1]
+module.network.aws_subnet.this["app-1"]: Refreshing state... [id=subnet-1018a78a]
+module.network.aws_subnet.this["data-1"]: Refreshing state... [id=subnet-8af20289]
+module.network.aws_security_group.public: Refreshing state... [id=sg-53b9a3860fcc82a1d]
+module.network.aws_subnet.this["public-1"]: Refreshing state... [id=subnet-3cee624a]
+module.network.aws_subnet.this["app-0"]: Refreshing state... [id=subnet-b69cb371]
+module.network.aws_subnet.this["public-0"]: Refreshing state... [id=subnet-df37563d]
+module.network.aws_subnet.this["data-0"]: Refreshing state... [id=subnet-f2592a78]
+module.network.aws_security_group.app: Refreshing state... [id=sg-4c7bde2b7ab8b5b95]
+module.network.aws_vpc_security_group_ingress_rule.public_https: Refreshing state... [id=sgr-bd88208e349e43a01]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-1e2af2e2]
+module.network.aws_vpc_security_group_egress_rule.app_to_data: Refreshing state... [id=sgr-1e15074c7cec0980a]
+module.network.aws_vpc_security_group_egress_rule.public_to_app: Refreshing state... [id=sgr-139730861546cb64f]
+module.network.aws_vpc_security_group_ingress_rule.app_from_public["22"]: Refreshing state... [id=sgr-3400d687e4864909a]
+module.network.aws_vpc_security_group_egress_rule.app_https_aws_api: Refreshing state... [id=sgr-4fdc7de5534d28c8e]
+module.network.aws_vpc_security_group_ingress_rule.data_from_app: Refreshing state... [id=sgr-f7797ba283ebfb5d4]
+module.network.aws_vpc_security_group_ingress_rule.app_from_public["8443"]: Refreshing state... [id=sgr-d490d4173fc3f528c]
+module.network.aws_route_table_association.public["public-0"]: Refreshing state... [id=rtbassoc-fb8da32d]
+module.network.aws_route_table_association.public["public-1"]: Refreshing state... [id=rtbassoc-2155863c]
+module.functions.data.aws_iam_policy_document.process_order: Reading...
+module.functions.data.aws_iam_policy_document.process_order: Read complete after 0s [id=2285558242]
+module.functions.aws_iam_role_policy.process_order: Refreshing state... [id=process-order:process-order]
+module.functions.aws_lambda_function.create_order: Refreshing state... [id=create-order]
+module.functions.aws_lambda_function.process_order: Refreshing state... [id=process-order]
+module.functions.aws_lambda_function_url.create_order: Refreshing state... [id=create-order]
+module.functions.aws_lambda_event_source_mapping.orders: Refreshing state... [id=ed0bb8e3-15fa-45d0-8e9e-760f7fb8e51a]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+  - destroy
+
+Terraform will perform the following actions:
+
+  # module.functions.aws_cloudwatch_log_group.fn["create-order"] will be updated in-place
+  ~ resource "aws_cloudwatch_log_group" "fn" {
+        id                = "/aws/lambda/create-order"
+        name              = "/aws/lambda/create-order"
+      ~ retention_in_days = 0 -> 7
+        tags              = {}
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.functions.aws_cloudwatch_log_group.fn["process-order"] will be updated in-place
+  ~ resource "aws_cloudwatch_log_group" "fn" {
+        id                = "/aws/lambda/process-order"
+        name              = "/aws/lambda/process-order"
+      ~ retention_in_days = 0 -> 7
+        tags              = {}
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.functions.aws_iam_role_policy.process_order will be updated in-place
+  ~ resource "aws_iam_role_policy" "process_order" {
+        id          = "process-order:process-order"
+        name        = "process-order"
+      ~ policy      = jsonencode(
+          ~ {
+              ~ Statement = [
+                    # (3 unchanged elements hidden)
+                    {
+                        Action   = [
+                            "dynamodb:UpdateItem",
+                            "dynamodb:PutItem",
+                            "dynamodb:GetItem",
+                        ]
+                        Effect   = "Allow"
+                        Resource = "arn:aws:dynamodb:eu-west-3:000000000000:table/idempotency"
+                        Sid      = "IdempotencyKeys"
+                    },
+                  - {
+                      - Action   = "kinesis:PutRecord"
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:kinesis:eu-west-3:000000000000:stream/flashticket-sales"
+                      - Sid      = "PublishSale"
+                    },
+                ]
+                # (1 unchanged attribute hidden)
+            }
+        )
+        # (2 unchanged attributes hidden)
+    }
+
+  # module.functions.aws_lambda_function.process_order will be updated in-place
+  ~ resource "aws_lambda_function" "process_order" {
+        id                             = "process-order"
+      ~ last_modified                  = "2026-12-03T09:43:32.001209+0000" -> (known after apply)
+      ~ source_code_hash               = "/ZDMjB14ZaVZ1p+zzplHrMw1CK/IqsF2abtjxNFDw2c=" -> "ujRBNIh5s0CvMnYVAahIqBEoB29NnWh98hSyQNjbWr4="
+        tags                           = {}
+        # (27 unchanged attributes hidden)
+
+      ~ environment {
+          ~ variables = {
+              - "STREAM_NAME"       = "flashticket-sales" -> null
+                # (2 unchanged elements hidden)
+            }
+        }
+
+        # (3 unchanged blocks hidden)
+    }
+
+  # module.messaging.aws_kinesis_stream.sales[0] will be destroyed
+  # (because index [0] is out of range for count)
+  # (moved from module.messaging.aws_kinesis_stream.sales)
+  - resource "aws_kinesis_stream" "sales" {
+      - arn                       = "arn:aws:kinesis:eu-west-3:000000000000:stream/flashticket-sales" -> null
+      - encryption_type           = "NONE" -> null
+      - enforce_consumer_deletion = false -> null
+      - id                        = "arn:aws:kinesis:eu-west-3:000000000000:stream/flashticket-sales" -> null
+      - name                      = "flashticket-sales" -> null
+      - retention_period          = 24 -> null
+      - shard_count               = 1 -> null
+      - shard_level_metrics       = [] -> null
+      - tags                      = {} -> null
+      - tags_all                  = {} -> null
+        # (1 unchanged attribute hidden)
+
+      - stream_mode_details {
+          - stream_mode = "PROVISIONED" -> null
+        }
+    }
+
+Plan: 0 to add, 4 to change, 1 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to:
+/private/tmp/claude-501/s/526249246551/scratchpad/leviers.plan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "/private/tmp/claude-501/s/526249246551/scratchpad/leviers.plan"

@@ -86,3 +86,16 @@ variable "function_url_id" {
   default     = "flashticket-create-order"
   description = "LocalStack : identifiant fixe de l'adresse de create-order (null sur AWS)"
 }
+
+# --- Leviers de coût (jour 4)
+
+variable "sales_stream_enabled" {
+  type        = bool
+  default     = false
+  description = "true pendant la fenêtre de vente (terraform apply -var sales_stream_enabled=true 1 h avant, false 1 h après)"
+}
+
+variable "log_retention_days" {
+  type    = number
+  default = 7
+}

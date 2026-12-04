@@ -16,13 +16,14 @@ module "network" {
 }
 
 module "messaging" {
-  source             = "../../modules/messaging"
-  prefix             = var.prefix
-  visibility_timeout = var.visibility_timeout
-  max_receive_count  = var.max_receive_count
-  orders_table       = var.orders_table
-  idempotency_table  = var.idempotency_table
-  stream_shards      = var.stream_shards
+  source               = "../../modules/messaging"
+  prefix               = var.prefix
+  visibility_timeout   = var.visibility_timeout
+  max_receive_count    = var.max_receive_count
+  orders_table         = var.orders_table
+  idempotency_table    = var.idempotency_table
+  stream_shards        = var.stream_shards
+  sales_stream_enabled = var.sales_stream_enabled
 }
 
 module "functions" {
@@ -40,6 +41,7 @@ module "functions" {
   idempotency_table_arn  = module.messaging.idempotency_table_arn
   stream_name            = module.messaging.stream_name
   stream_arn             = module.messaging.stream_arn
+  log_retention_days     = var.log_retention_days
 }
 
 check "visibility_covers_function" {

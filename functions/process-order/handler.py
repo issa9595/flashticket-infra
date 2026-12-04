@@ -1,6 +1,6 @@
 """process-order : consomme un lot de messages SQS, de façon idempotente.
 
-Variables d'environnement : TABLE_ORDERS, TABLE_IDEMPOTENCY, STREAM_NAME.
+Variables d'environnement : TABLE_ORDERS, TABLE_IDEMPOTENCY, STREAM_NAME (absente hors fenêtre de vente : pas de publication).
 L'endpoint LocalStack est lu automatiquement dans AWS_ENDPOINT_URL quand il est défini.
 """
 import json
@@ -16,7 +16,8 @@ kinesis = boto3.client("kinesis")
 
 TABLE_ORDERS = os.environ.get("TABLE_ORDERS", "orders")
 TABLE_IDEMPOTENCY = os.environ.get("TABLE_IDEMPOTENCY", "idempotency")
-STREAM_NAME = os.environ.get("STREAM_NAME", "flashticket-sales")
+# Levier coût du jour 4 : le stream n'existe que pendant la fenêtre de vente ; hors vente, Terraform n'envoie pas STREAM_NAME.
+STREAM_NAME = os.environ.get("STREAM_NAME", "")
 TTL_SECONDS = 24 * 3600
 # Une clé IN_PROGRESS plus vieille que ça vient d'un traitement qui a planté : le timeout de la
 # fonction est de 10 s, aucun traitement vivant ne peut durer 30 s. Plus récente : un autre traitement
@@ -104,10 +105,11 @@ def process_message(order):
     })
     fault(order, "crash_after_write")
 
-    # 3. Publier OrderConfirmed dans le stream (partition par commande).
-    event = {"type": "OrderConfirmed", "orderId": order_id, "eventId": order["eventId"],
-             "seats": order["seats"], "correlationId": cid, "confirmedAt": now}
-    kinesis.put_record(StreamName=STREAM_NAME, Data=json.dumps(event).encode(), PartitionKey=order_id)
+    # 3. Publier OrderConfirmed dans le stream (partition par commande), s'il existe (fenêtre de vente).
+    if STREAM_NAME:
+        event = {"type": "OrderConfirmed", "orderId": order_id, "eventId": order["eventId"],
+                 "seats": order["seats"], "correlationId": cid, "confirmedAt": now}
+        kinesis.put_record(StreamName=STREAM_NAME, Data=json.dumps(event).encode(), PartitionKey=order_id)
 
     # 4. Marquer la clé DONE, SEULEMENT maintenant que tout est fait.
     dynamodb.update_item(

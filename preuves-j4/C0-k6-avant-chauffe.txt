@@ -1,0 +1,2 @@
+time="2026-12-04T12:37:30+01:00" level=warning msg="Insufficient VUs, reached 60 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=orders
+time="2026-12-04T12:38:58+01:00" level=error msg="thresholds on metrics 'http_req_duration{scenario:orders}' have been crossed"

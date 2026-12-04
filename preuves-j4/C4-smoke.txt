@@ -1,0 +1,9 @@
+bash scripts/smoke.sh
+== API
+  [OK] requête valide : 202
+  [OK] sans Idempotency-Key : 400
+== Idempotence (5 envois, 1 commande)
+  [OK] une seule commande pour 5 envois
+== Message empoisonné (jusqu'à 4 min : 3 tentatives x 60 s de visibilité)
+  [OK] message en DLQ après 178 s
+Tout est vert.

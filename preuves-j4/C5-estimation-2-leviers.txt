@@ -1,0 +1,2 @@
+| **Total** | | | **2.82** |
+Énergie E = 0.089 kWh/mois ; E x I = 6.6 gCO2e ; M = 0.5 gCO2e ; R = 50000 commandes de vente ; **SCI = 0.14 mgCO2e par commande**
