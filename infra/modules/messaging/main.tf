@@ -58,6 +58,11 @@ resource "aws_dynamodb_table" "orders" {
     name = "orderId"
     type = "S"
   }
+  # Plan de reprise (dr/PLAN.md) : restauration à un instant donné sur AWS (35 jours). LocalStack (édition
+  # communautaire) accepte le réglage mais pas la restauration : le TD restaure depuis dr/backup.sh.
+  point_in_time_recovery {
+    enabled = true
+  }
 }
 
 resource "aws_dynamodb_table" "idempotency" {

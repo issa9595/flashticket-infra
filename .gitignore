@@ -12,3 +12,6 @@ dist/
 *.zip
 loadtest/summary.json
 __pycache__/
+
+# TD4 : sauvegardes logiques de orders (dr/backup.sh)
+dr/backups/

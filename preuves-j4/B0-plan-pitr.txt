@@ -1,0 +1,79 @@
+module.functions.data.archive_file.create_order: Reading...
+module.functions.data.archive_file.process_order: Reading...
+module.functions.data.archive_file.process_order: Read complete after 0s [id=6dd010ff27354b10935a466bf761aa61204ba84e]
+module.functions.data.archive_file.create_order: Read complete after 0s [id=08f8f2580d43a5fa89013c52c5c0d73bba1ca3a3]
+module.functions.data.aws_iam_policy_document.logs: Reading...
+module.functions.data.aws_iam_policy_document.assume_lambda: Reading...
+module.network.aws_vpc.main: Refreshing state... [id=vpc-f8113ee1]
+module.messaging.aws_kinesis_stream.sales: Refreshing state... [id=arn:aws:kinesis:eu-west-3:000000000000:stream/flashticket-sales]
+module.messaging.aws_sqs_queue.dlq: Refreshing state... [id=http://sqs.eu-west-3.localhost.localstack.cloud:4566/000000000000/flashticket-orders-dlq]
+module.functions.data.aws_iam_policy_document.assume_lambda: Read complete after 0s [id=2690255455]
+module.messaging.aws_dynamodb_table.idempotency: Refreshing state... [id=idempotency]
+module.functions.data.aws_iam_policy_document.logs: Read complete after 0s [id=3582209839]
+module.messaging.aws_dynamodb_table.orders: Refreshing state... [id=orders]
+module.functions.aws_iam_role.create_order: Refreshing state... [id=create-order]
+module.functions.aws_iam_role.process_order: Refreshing state... [id=process-order]
+module.messaging.aws_sqs_queue.orders: Refreshing state... [id=http://sqs.eu-west-3.localhost.localstack.cloud:4566/000000000000/flashticket-orders]
+module.functions.data.aws_iam_policy_document.create_order: Reading...
+module.functions.aws_lambda_function.create_order: Refreshing state... [id=create-order]
+module.functions.data.aws_iam_policy_document.create_order: Read complete after 0s [id=872592960]
+module.functions.aws_iam_role_policy.create_order: Refreshing state... [id=create-order:create-order]
+module.network.aws_subnet.this["public-1"]: Refreshing state... [id=subnet-3cee624a]
+module.network.aws_internet_gateway.main: Refreshing state... [id=igw-11998787]
+module.network.aws_security_group.public: Refreshing state... [id=sg-53b9a3860fcc82a1d]
+module.network.aws_security_group.data: Refreshing state... [id=sg-c193e7c390e8f62e1]
+module.network.aws_subnet.this["data-0"]: Refreshing state... [id=subnet-f2592a78]
+module.network.aws_subnet.this["app-0"]: Refreshing state... [id=subnet-b69cb371]
+module.network.aws_security_group.app: Refreshing state... [id=sg-4c7bde2b7ab8b5b95]
+module.network.aws_subnet.this["app-1"]: Refreshing state... [id=subnet-1018a78a]
+module.network.aws_subnet.this["data-1"]: Refreshing state... [id=subnet-8af20289]
+module.network.aws_subnet.this["public-0"]: Refreshing state... [id=subnet-df37563d]
+module.functions.aws_lambda_function_url.create_order: Refreshing state... [id=create-order]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-1e2af2e2]
+module.network.aws_vpc_security_group_egress_rule.app_https_aws_api: Refreshing state... [id=sgr-4fdc7de5534d28c8e]
+module.network.aws_vpc_security_group_ingress_rule.data_from_app: Refreshing state... [id=sgr-f7797ba283ebfb5d4]
+module.network.aws_vpc_security_group_egress_rule.app_to_data: Refreshing state... [id=sgr-1e15074c7cec0980a]
+module.network.aws_vpc_security_group_ingress_rule.public_https: Refreshing state... [id=sgr-bd88208e349e43a01]
+module.functions.aws_lambda_function.process_order: Refreshing state... [id=process-order]
+module.network.aws_vpc_security_group_egress_rule.public_to_app: Refreshing state... [id=sgr-139730861546cb64f]
+module.network.aws_vpc_security_group_ingress_rule.app_from_public["22"]: Refreshing state... [id=sgr-3400d687e4864909a]
+module.functions.data.aws_iam_policy_document.process_order: Reading...
+module.functions.data.aws_iam_policy_document.process_order: Read complete after 0s [id=1360594150]
+module.network.aws_vpc_security_group_ingress_rule.app_from_public["8443"]: Refreshing state... [id=sgr-d490d4173fc3f528c]
+module.functions.aws_iam_role_policy.process_order: Refreshing state... [id=process-order:process-order]
+module.network.aws_route_table_association.public["public-1"]: Refreshing state... [id=rtbassoc-2155863c]
+module.network.aws_route_table_association.public["public-0"]: Refreshing state... [id=rtbassoc-fb8da32d]
+module.functions.aws_lambda_event_source_mapping.orders: Refreshing state... [id=ed0bb8e3-15fa-45d0-8e9e-760f7fb8e51a]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # module.messaging.aws_dynamodb_table.orders will be updated in-place
+  ~ resource "aws_dynamodb_table" "orders" {
+        id                          = "orders"
+        name                        = "orders"
+        tags                        = {}
+        # (12 unchanged attributes hidden)
+
+      ~ point_in_time_recovery {
+          ~ enabled                 = false -> true
+            # (1 unchanged attribute hidden)
+        }
+
+        # (2 unchanged blocks hidden)
+    }
+
+Plan: 0 to add, 1 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to:
+/private/tmp/claude-501/s/526249246551/scratchpad/pitr.plan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "/private/tmp/claude-501/s/526249246551/scratchpad/pitr.plan"
+}
+Apply complete! Resources: 0 added, 1 changed, 0 destroyed. (vérifié : plan suivant sans écart)
