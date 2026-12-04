@@ -64,6 +64,8 @@ Une veilleuse multi-région n'apporterait rien contre le scénario redouté, l'e
    - le redrive de la DLQ vers la file.
 
    Les messages encore dans la file sont traités dès que la table existe : process-order reprend les clés `IN_PROGRESS` abandonnées depuis plus de 30 s.
+
+   **Second redrive, une fois la file vide** (leçon du game day). Un message qui échoue juste avant ou juste après la recréation de la table arrive en DLQ jusqu'à 3 × 60 s plus tard, donc après le premier redrive. Le jour du game day, 2 commandes sont arrivées 8 s trop tard. Il faut donc relancer `aws sqs start-message-move-task` vers la file quand celle-ci est vide.
 5. **Vérifier.** Lancer `dr/verify.sh <même sauvegarde>`, qui vérifie deux choses :
    - chaque orderId de la sauvegarde est présent dans la table ;
    - `make smoke` passe au vert.

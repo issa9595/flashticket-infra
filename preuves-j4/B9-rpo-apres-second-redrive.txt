@@ -1,0 +1,7 @@
+File vidée.
+Commandes acceptées depuis 2026-12-04T11:10:41Z : 14053, dont 36 doublons volontaires ignorés
+Commandes perdues (acceptées, absentes de orders) : 19
+  dont masquées par l'idempotence (clé DONE, commande absente) : 9
+Dernière sauvegarde avant l'injection : 2026-12-04T11:12:44Z ; injection : 2026-12-04T11:14:22Z
+Fenêtre exposée (injection - début de la sauvegarde) : 98 s
+Première perdue : 2026-12-04T11:12:34Z ; dernière perdue : 2026-12-04T11:12:35Z

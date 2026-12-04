@@ -3,3 +3,4 @@
 2026-12-04T11:16:52Z OPÉRATEUR : diagnostic : ResourceNotFoundException) when calling the DescribeTable operation: Cannot do operations on a non-existent table
 2026-12-04T11:19:02Z OPÉRATEUR : verify terminé
 2026-12-04T11:19:27Z OPÉRATEUR : verify relancé après correction de smoke.sh
+2026-12-04T12:10:55Z OPÉRATEUR : second redrive de la DLQ (2 commandes du game day arrivées 8 s après le premier, plus 3 messages empoisonnés des tests)
